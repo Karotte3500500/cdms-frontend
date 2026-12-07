@@ -1,0 +1,23 @@
+.foundation-preview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.foundation-preview h2 {
+  margin: var(--spacing-sm) 0 0;
+  font-size: var(--font-size-title);
+  font-weight: var(--font-weight-title);
+}
+
+.foundation-preview__caption {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-caption);
+}
+
+.foundation-preview__badges {
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  gap: var(--spacing-sm);
+}

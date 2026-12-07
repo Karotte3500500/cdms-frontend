@@ -15,6 +15,11 @@ npm run dev
 - `npm run lint`: ESLint による静的解析
 - `npm run preview`: ビルド結果のプレビュー
 
+## UI 基盤プレビュー
+
+`npm run dev` の起動後、`/foundation-preview.html` で共通レイアウト、基本 UI 部品、
+ダイアログの表示を確認できます。これは開発用の表示確認ページで、通常のアプリ画面には含まれません。
+
 ## API リポジトリ
 
 `src/data` から `residentRepository`、`garmentRepository` と各 API 型を利用できます。

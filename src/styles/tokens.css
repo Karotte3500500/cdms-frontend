@@ -1,0 +1,35 @@
+:root {
+  color-scheme: light;
+
+  --color-primary: #2563eb;
+  --color-background: #f8fafc;
+  --color-surface: #ffffff;
+  --color-text: #1e293b;
+  --color-text-muted: #64748b;
+  --color-border: #cbd5e1;
+  --color-success: #16a34a;
+  --color-info: #0284c7;
+  --color-warning: #d97706;
+  --color-danger: #dc2626;
+  --color-on-primary: #ffffff;
+
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  --font-family: 'Noto Sans JP Variable', 'Noto Sans JP', sans-serif;
+  --font-size-heading: 20px;
+  --font-size-title: 16px;
+  --font-size-body: 14px;
+  --font-size-caption: 12px;
+  --font-weight-heading: 700;
+  --font-weight-title: 500;
+  --font-weight-body: 400;
+  --font-weight-caption: 400;
+}
