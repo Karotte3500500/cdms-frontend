@@ -32,13 +32,21 @@ export function QrScanPage() {
     setScanError('')
     setScannedId(payload.trim())
   }, [])
-  const { videoRef, status, error, start, stop } = useQrScanner(onDetected)
+  const { videoRef, videoReady, status, error, start, stop } = useQrScanner(onDetected)
 
   useEffect(() => {
     if (!scannedId) return
     stop()
     navigate(paths.garment(scannedId))
   }, [scannedId, stop])
+
+  useEffect(() => {
+    if (status !== 'starting' || videoReady) return
+    const timeout = window.setTimeout(() => {
+      setScanError('カメラから映像が届きません。カメラを停止して、もう一度お試しください。')
+    }, 8000)
+    return () => window.clearTimeout(timeout)
+  }, [status, videoReady])
 
   async function beginScan() {
     handledRef.current = false
@@ -55,24 +63,24 @@ export function QrScanPage() {
     <ScreenLayout
       header={<AppHeader title="衣類管理" />}
       footer={(
-        <Button size="large" onClick={() => status === 'scanning' ? stop() : void beginScan()}>
-          {status === 'starting' ? 'カメラを起動中…' : status === 'scanning' ? 'スキャンを停止' : 'スキャンを開始'}
+        <Button size="large" onClick={() => status === 'scanning' || status === 'starting' ? stop() : void beginScan()}>
+          {status === 'starting' && !videoReady ? 'カメラを起動中…' : status === 'scanning' || status === 'starting' ? 'スキャンを停止' : 'スキャンを開始'}
         </Button>
       )}
     >
       <section className="qr-scan-page" aria-labelledby="qr-scan-heading">
         <h1 id="qr-scan-heading">QRコードをスキャン</h1>
         <p className="qr-scan-page__hint">衣類のQRコードを枠内に映してください。</p>
-        <div className={`qr-camera${status === 'scanning' ? ' is-active' : ''}`}>
+        <div className={`qr-camera${videoReady ? ' is-active' : ''}`}>
           <video ref={videoRef} className="qr-camera__video" muted playsInline aria-label="カメラ映像" />
-          {status !== 'scanning' && (
+          {!videoReady && (
             <div className="qr-camera__placeholder" aria-hidden="true">
               <span>カメラ映像がここに表示されます</span>
             </div>
           )}
           <div className="qr-camera__frame" aria-hidden="true" />
         </div>
-        {status === 'starting' && <p className="qr-scan-page__status" role="status">カメラを起動しています…</p>}
+        {status === 'starting' && !videoReady && !scanError && <p className="qr-scan-page__status" role="status">カメラを起動しています…</p>}
         {(error || scanError) && <p className="workflow-error qr-scan-page__error" role="alert">{scanError || cameraErrorMessage(error)}</p>}
         <section className="qr-scan-page__other" aria-labelledby="qr-other-heading">
           <h2 id="qr-other-heading">その他の操作</h2>

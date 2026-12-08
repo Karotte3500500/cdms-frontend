@@ -9,15 +9,37 @@ export function useQrScanner(onDetected: (payload: string) => void) {
   const onDetectedRef = useRef(onDetected)
   const [status, setStatus] = useState<QrScannerStatus>('idle')
   const [error, setError] = useState<unknown>(null)
+  const [videoReady, setVideoReady] = useState(false)
 
   useEffect(() => {
     onDetectedRef.current = onDetected
   }, [onDetected])
 
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video) return
+
+    const markReady = () => {
+      if (video.videoWidth > 0 && video.videoHeight > 0) setVideoReady(true)
+    }
+    const markNotReady = () => setVideoReady(false)
+    video.addEventListener('loadedmetadata', markReady)
+    video.addEventListener('loadeddata', markReady)
+    video.addEventListener('playing', markReady)
+    video.addEventListener('emptied', markNotReady)
+    return () => {
+      video.removeEventListener('loadedmetadata', markReady)
+      video.removeEventListener('loadeddata', markReady)
+      video.removeEventListener('playing', markReady)
+      video.removeEventListener('emptied', markNotReady)
+    }
+  }, [])
+
   const stop = useCallback(() => {
     const scanner = scannerRef.current
     scannerRef.current = null
     scanner?.destroy()
+    setVideoReady(false)
     setStatus('idle')
   }, [])
 
@@ -25,11 +47,14 @@ export function useQrScanner(onDetected: (payload: string) => void) {
     if (!videoRef.current || scannerRef.current) return
 
     setError(null)
+    setVideoReady(false)
     setStatus('starting')
+    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
+      || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
     const scanner = new QrScanner(
       videoRef.current,
       (result) => onDetectedRef.current(result.data),
-      { preferredCamera: 'environment', maxScansPerSecond: 8, returnDetailedScanResult: true },
+      { preferredCamera: isMobile ? 'environment' : 'user', maxScansPerSecond: 8, returnDetailedScanResult: true },
     )
     scannerRef.current = scanner
 
@@ -51,5 +76,5 @@ export function useQrScanner(onDetected: (payload: string) => void) {
     scannerRef.current = null
   }, [])
 
-  return { videoRef, status, error, start, stop }
+  return { videoRef, videoReady, status, error, start, stop }
 }
