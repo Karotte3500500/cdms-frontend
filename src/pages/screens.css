@@ -342,14 +342,18 @@
 }
 
 .garment-secondary-actions {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: flex;
+  justify-content: space-between;
   gap: var(--spacing-sm);
   margin-top: var(--spacing-sm);
 }
 
-.garment-secondary-actions .ui-button {
-  padding-inline: var(--spacing-xs);
+.garment-secondary-actions button {
+  min-height: 30px;
+  padding: 0 var(--spacing-sm);
+  border: 0;
+  background: transparent;
+  color: var(--color-primary);
   font-size: var(--font-size-caption);
 }
 
