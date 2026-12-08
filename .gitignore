@@ -11,6 +11,9 @@ dist-ssr/
 !.env.*.example
 *.local
 .aws/
+/.cert/
+/rootCA.pem
+/rootCA-key.pem
 
 # Logs and tool output
 logs
