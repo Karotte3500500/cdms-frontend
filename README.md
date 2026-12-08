@@ -9,6 +9,43 @@ npm ci
 npm run dev
 ```
 
+## LAN 上のスマートフォンでカメラを確認する
+
+スマートフォンから開発 PC のLAN IPアドレスへアクセスするときは、カメラを使うためHTTPSが必要です。
+以下は `mkcert` で開発用CAと証明書を作る手順です。`mkcert` の導入方法は[公式README](https://github.com/FiloSottile/mkcert#installation)を参照してください。
+
+開発 PC で一度だけローカルCAを作成し、信頼させます。
+
+```sh
+mkcert -install
+```
+
+開発 PC のLAN IPアドレスを調べ、証明書を作成します。下記の `192.168.1.10` は実際のIPアドレスに置き換えてください。IPアドレスが変わった場合は、新しいIPを含めて証明書を作り直します。
+
+```sh
+mkdir -p .cert
+mkcert -cert-file .cert/dev.pem -key-file .cert/dev-key.pem localhost 127.0.0.1 192.168.1.10
+```
+
+生成した証明書と秘密鍵は `.cert/` に保存され、Gitの追跡対象外です。コミットや共有をしないでください。`mkcert -CAROOT` が示すディレクトリの `rootCA-key.pem` はCAの秘密鍵です。端末へコピーしたり、コミット・共有したりしないでください。
+
+次に、接続するスマートフォンへ `mkcert -CAROOT` 内の `rootCA.pem` だけを安全な方法で転送し、端末にインストールして信頼させます。端末やOSのバージョンにより画面名は異なる場合があります。
+
+- **iOS:** `rootCA.pem` を開いて構成プロファイルをインストールします。その後、「設定」→「一般」→「情報」→「証明書信頼設定」で、このルート証明書の完全な信頼を有効にします。詳しくは[Appleの手順](https://support.apple.com/en-ie/102390)を参照してください。
+- **Android:** 設定の「セキュリティ」または「暗号化と認証情報」から、`rootCA.pem` をCA証明書としてインストールします。設定名は端末メーカーにより異なります。
+
+開発 PC とスマートフォンを同じLANに接続し、開発 PC でHTTPS開発サーバーを起動します。
+
+```sh
+npm run dev:https
+```
+
+ターミナルに表示されるポート番号を使い、スマートフォンで `https://<開発PCのLAN_IP>:<ポート>/scan` を開きます。ファイアウォールで開発サーバーのポートへのLAN接続が許可されていることも確認してください。
+
+HTTPS起動時も `/api` は開発 PC 上の `http://localhost:5297` へプロキシされます。バックエンドは従来どおり `http` 起動プロファイルで起動してください。通常の `npm run dev` は引き続きHTTPで起動します。
+
+ページ上でカメラを開始し、必要な権限を許可してください。ブラウザーのコンソールで `window.isSecureContext` が `true` であることも確認できます。
+
 ## コマンド
 
 - `npm run build`: TypeScript の確認と本番用ビルド
