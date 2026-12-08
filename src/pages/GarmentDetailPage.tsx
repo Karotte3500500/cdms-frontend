@@ -64,7 +64,10 @@ export function GarmentDetailPage({ garmentId }: GarmentDetailPageProps) {
   return (
     <ScreenLayout
       header={<AppHeader title="衣類詳細" onBack={() => navigate(residentPath)} />}
-      footer={state.status === 'success' ? <Button disabled={savingStatus || activeStatus === state.data.status} onClick={() => void saveStatus()}>{savingStatus ? '更新中…' : '状態を更新'}</Button> : undefined}
+      footer={state.status === 'success' ? <>
+        <Button disabled={savingStatus || activeStatus === state.data.status} onClick={() => void saveStatus()}>{savingStatus ? '更新中…' : '状態を更新'}</Button>
+        <Button variant="secondary" onClick={() => navigate(paths.scan)}>次の衣類をスキャン</Button>
+      </> : undefined}
     >
       {state.status === 'loading' && <ResourceFeedback />}
       {failure && <ResourceFeedback message={failure.message} onRetry={failure.retryable ? retry : undefined} />}

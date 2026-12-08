@@ -31,6 +31,7 @@ export function navigate(path: string, options: { replace?: boolean } = {}) {
 }
 
 export const paths = {
+  scan: '/scan',
   residents: '/residents',
   resident: (id: string) => `/residents/${encodeURIComponent(id)}`,
   newGarment: (residentId: string) => `/residents/${encodeURIComponent(residentId)}/garments/new`,

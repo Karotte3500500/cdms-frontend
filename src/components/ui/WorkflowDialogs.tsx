@@ -1,5 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
+import QRCode from 'qrcode'
 import { ApiError, garmentRepository, residentRepository } from '../../data'
 import type { GarmentDetail, ResidentDetail } from '../../data'
 import { navigate, paths } from '../../navigation'
@@ -101,12 +102,32 @@ export function GarmentQrDialog({ open, garment, onClose }: GarmentQrDialogProps
   return (
     <Dialog open={open && garment !== null} title="衣類のQRコード" description={garment ? `${garment.name} / ${garment.id}` : undefined} onClose={onClose}>
       {garment && (
-        <div className="workflow-qr-placeholder">
-          <strong>{garment.id}</strong>
-          <p>QRコード表示は次のステップで有効になります。</p>
-        </div>
+        <GarmentQrCode key={garment.id} id={garment.id} />
       )}
       <Button variant="secondary" onClick={onClose}>閉じる</Button>
     </Dialog>
+  )
+}
+
+function GarmentQrCode({ id }: { id: string }) {
+  const [imageUrl, setImageUrl] = useState('')
+  const [failed, setFailed] = useState(false)
+
+  useEffect(() => {
+    let active = true
+    void QRCode.toDataURL(id, { width: 560, margin: 2, errorCorrectionLevel: 'M' })
+      .then((url) => { if (active) setImageUrl(url) })
+      .catch(() => { if (active) setFailed(true) })
+    return () => { active = false }
+  }, [id])
+
+  return (
+    <div className="workflow-qr-code-container">
+      {imageUrl ? <img className="workflow-qr-code" src={imageUrl} alt={`${id} のQRコード`} />
+        : failed ? <p className="workflow-error" role="alert">QRコードを生成できませんでした。</p>
+          : <p role="status">QRコードを生成しています…</p>}
+      <strong>{id}</strong>
+      <p>このQRコードを衣類に貼り付けてください。</p>
+    </div>
   )
 }

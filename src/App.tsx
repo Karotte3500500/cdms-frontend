@@ -5,6 +5,7 @@ import { GarmentDetailPage } from './pages/GarmentDetailPage'
 import { ResidentDetailPage } from './pages/ResidentDetailPage'
 import { ResidentsPage } from './pages/ResidentsPage'
 import { GarmentFormPage } from './pages/GarmentFormPage'
+import { QrScanPage } from './pages/QrScanPage'
 import './pages/screens.css'
 
 function routeId(pathname: string, prefix: string): string | null {
@@ -36,7 +37,11 @@ function NotFoundPage() {
 function App() {
   const pathname = usePathname()
 
-  if (pathname === '/' || pathname === paths.residents || pathname === `${paths.residents}/`) {
+  if (pathname === '/' || pathname === paths.scan || pathname === `${paths.scan}/`) {
+    return <QrScanPage />
+  }
+
+  if (pathname === paths.residents || pathname === `${paths.residents}/`) {
     return <ResidentsPage />
   }
 
