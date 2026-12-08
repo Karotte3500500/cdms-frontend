@@ -1,6 +1,6 @@
 import { useCallback } from 'react'
 import { ScreenLayout } from '../components/layout/ScreenLayout'
-import { AppHeader, GarmentListItem, ResourceFeedback } from '../components/ui'
+import { AppHeader, Button, GarmentListItem, ResourceFeedback } from '../components/ui'
 import { residentRepository } from '../data'
 import { useApiResource } from '../hooks/useApiResource'
 import { navigate, paths } from '../navigation'
@@ -18,7 +18,7 @@ export function ResidentDetailPage({ residentId }: ResidentDetailPageProps) {
     : null
 
   return (
-    <ScreenLayout header={<AppHeader title="入居者詳細" onBack={() => navigate(paths.residents)} />}>
+    <ScreenLayout header={<AppHeader title="入居者詳細" onBack={() => navigate(paths.residents)} />} footer={state.status === 'success' ? <Button size="large" onClick={() => navigate(paths.newGarment(residentId))}>＋ この入居者の衣類を登録</Button> : undefined}>
       {state.status === 'loading' && <ResourceFeedback />}
       {failure && <ResourceFeedback message={failure.message} onRetry={failure.retryable ? retry : undefined} />}
       {state.status === 'success' && (

@@ -4,6 +4,7 @@ import { navigate, paths, usePathname } from './navigation'
 import { GarmentDetailPage } from './pages/GarmentDetailPage'
 import { ResidentDetailPage } from './pages/ResidentDetailPage'
 import { ResidentsPage } from './pages/ResidentsPage'
+import { GarmentFormPage } from './pages/GarmentFormPage'
 import './pages/screens.css'
 
 function routeId(pathname: string, prefix: string): string | null {
@@ -15,6 +16,10 @@ function routeId(pathname: string, prefix: string): string | null {
   } catch {
     return null
   }
+}
+
+function decodedRoutePart(value: string): string | null {
+  try { return decodeURIComponent(value) } catch { return null }
 }
 
 function NotFoundPage() {
@@ -37,6 +42,18 @@ function App() {
 
   const residentId = routeId(pathname, 'residents')
   if (residentId) return <ResidentDetailPage key={residentId} residentId={residentId} />
+
+  const newGarmentMatch = pathname.match(/^\/residents\/([^/]+)\/garments\/new\/?$/)
+  if (newGarmentMatch) {
+    const id = decodedRoutePart(newGarmentMatch[1])
+    return id ? <GarmentFormPage key={id} residentId={id} /> : <NotFoundPage />
+  }
+
+  const editGarmentMatch = pathname.match(/^\/garments\/([^/]+)\/edit\/?$/)
+  if (editGarmentMatch) {
+    const id = decodedRoutePart(editGarmentMatch[1])
+    return id ? <GarmentFormPage key={id} garmentId={id} /> : <NotFoundPage />
+  }
 
   const garmentId = routeId(pathname, 'garments')
   if (garmentId) return <GarmentDetailPage key={garmentId} garmentId={garmentId} />

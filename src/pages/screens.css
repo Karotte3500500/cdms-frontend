@@ -132,3 +132,165 @@
   padding: 0;
   list-style: none;
 }
+
+.residents-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.workflow-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.workflow-form--page {
+  padding-bottom: var(--spacing-md);
+}
+
+.workflow-error {
+  margin: 0;
+  color: var(--color-danger);
+  font-size: var(--font-size-caption);
+}
+
+.workflow-readonly,
+.garment-owner {
+  margin: 0;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-md);
+  background: var(--color-background);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-caption);
+}
+
+.garment-owner {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+}
+
+.garment-owner strong {
+  color: var(--color-text);
+}
+
+.ui-photo-input {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  min-height: 165px;
+}
+
+.ui-photo-input__drop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 124px;
+  overflow: hidden;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-background);
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.ui-photo-input__drop img {
+  display: block;
+  width: 100%;
+  height: 124px;
+  object-fit: cover;
+}
+
+.ui-photo-input__drop input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.ui-photo-input__hint {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-caption);
+}
+
+.garment-status-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-sm);
+}
+
+.garment-status-option {
+  min-height: 50px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.garment-status-option.is-selected {
+  border-color: var(--color-primary);
+  background: var(--color-background);
+  box-shadow: inset 0 0 0 1px var(--color-primary);
+}
+
+.garment-secondary-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-sm);
+}
+
+.garment-secondary-actions .ui-button {
+  padding-inline: var(--spacing-xs);
+  font-size: var(--font-size-caption);
+}
+
+.garment-note {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-md);
+  background: var(--color-background);
+  font-size: var(--font-size-caption);
+}
+
+.garment-note > span {
+  flex: none;
+  color: var(--color-text-muted);
+}
+
+.garment-note p {
+  margin: 0;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.workflow-qr-placeholder {
+  display: flex;
+  min-height: 193px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-md);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-background);
+}
+
+.workflow-qr-placeholder strong {
+  font-size: 32px;
+  letter-spacing: 0.08em;
+}
+
+.workflow-qr-placeholder p {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-caption);
+}

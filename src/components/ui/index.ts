@@ -1,6 +1,7 @@
 export { AppHeader } from './AppHeader'
 export { Button } from './Button'
 export { Dialog } from './Dialog'
+export { PhotoInput } from './PhotoInput'
 export { GarmentListItem } from './GarmentListItem'
 export { GarmentPhoto } from './GarmentPhoto'
 export { ResidentListItem } from './ResidentListItem'

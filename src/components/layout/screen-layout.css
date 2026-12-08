@@ -24,7 +24,9 @@
   flex: 1;
   min-width: 0;
   min-height: 0;
-  padding-block: var(--spacing-xs) var(--spacing-sm);
+  /* Let focus rings extend into the page gutter without narrowing the content. */
+  margin-inline: calc(-1 * var(--focus-clearance));
+  padding: var(--spacing-xs) var(--focus-clearance) var(--spacing-sm);
   overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior-y: contain;
