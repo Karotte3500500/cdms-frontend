@@ -88,11 +88,11 @@ export function GarmentDetailPage({ garmentId }: GarmentDetailPageProps) {
               {statuses.map(({ value, label }) => <button key={value} type="button" className={`garment-status-option${activeStatus === value ? ' is-selected' : ''}`} aria-pressed={activeStatus === value} onClick={() => setSelectedStatus(value)}>{label}</button>)}
             </div>
             {statusError && <p className="workflow-error" role="alert">{statusError}</p>}
-            <div className="garment-secondary-actions">
-              <Button variant="secondary" onClick={openQr}>QRコードを表示</Button>
-              <Button variant="secondary" onClick={() => navigate(paths.editGarment(garmentId))}>衣類情報を編集</Button>
-            </div>
           </section>
+          <div className="garment-secondary-actions">
+            <button type="button" onClick={openQr}>QRコードを表示</button>
+            <button type="button" onClick={() => navigate(paths.editGarment(garmentId))}>衣類情報を編集</button>
+          </div>
           <section className="screen-section garment-note" aria-label="衣類メモ"><span>メモ</span><p>{state.data.note || 'なし'}</p></section>
           <section className="screen-section" aria-labelledby="history-heading">
             <div className="screen-section-heading"><h2 id="history-heading">状態変更履歴</h2></div>
