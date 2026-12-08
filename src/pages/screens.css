@@ -1,0 +1,134 @@
+.screen-section {
+  margin-top: var(--spacing-sm);
+}
+
+.screen-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+  min-height: 27px;
+  margin-bottom: var(--spacing-sm);
+}
+
+.screen-section-heading h2 {
+  margin: 0;
+  font-size: var(--font-size-title);
+  font-weight: var(--font-weight-title);
+  line-height: 1.5;
+}
+
+.screen-section-heading > span {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-caption);
+}
+
+.screen-item-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.screen-empty-state {
+  margin: 0;
+  padding: var(--spacing-lg) var(--spacing-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.resident-profile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  min-height: 108px;
+  padding: var(--spacing-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.resident-profile h2 {
+  margin: 0;
+  font-size: var(--font-size-heading);
+  font-weight: var(--font-weight-heading);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.resident-profile__row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  font-size: var(--font-size-body);
+}
+
+.resident-profile__row > :first-child {
+  flex: none;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-caption);
+}
+
+.resident-profile__row > :last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+
+.garment-summary {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  min-height: 120px;
+}
+
+.garment-summary__identity {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  min-width: 0;
+}
+
+.garment-summary__identity h2,
+.garment-summary__identity p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.garment-summary__identity h2 {
+  font-size: var(--font-size-title);
+  font-weight: var(--font-weight-title);
+}
+
+.garment-summary__meta {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-caption);
+}
+
+.garment-current-state {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+  min-height: 52px;
+  margin-top: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-md);
+  background: var(--color-background);
+}
+
+.garment-current-state > span:first-child {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-caption);
+}
+
+.garment-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
