@@ -22,7 +22,7 @@ export function ResidentsPage() {
 
   return (
     <ScreenLayout
-      header={<AppHeader title="入居者一覧" />}
+      header={<AppHeader title="入居者一覧" onBack={() => navigate(paths.scan)} />}
       toolbar={
         <div className="residents-toolbar">
           <TextField
