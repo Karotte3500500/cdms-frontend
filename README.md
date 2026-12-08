@@ -20,14 +20,6 @@ npm run dev
 `npm run dev` の起動後、`/foundation-preview.html` で共通レイアウト、基本 UI 部品、
 ダイアログの表示を確認できます。これは開発用の表示確認ページで、通常のアプリ画面には含まれません。
 
-## 現在の画面
-
-- `/` または `/residents`: 入居者一覧。名前で取得結果を絞り込めます。
-- `/residents/{id}`: 入居者詳細と所有衣類の一覧。
-- `/garments/{id}`: 衣類詳細、現在の状態、状態変更履歴。
-
-一覧と詳細は実 API から取得します。入居者追加、衣類登録・編集、状態更新、QR 操作は後続の実装対象です。
-
 ## API リポジトリ
 
 `src/data` から `residentRepository`、`garmentRepository` と各 API 型を利用できます。

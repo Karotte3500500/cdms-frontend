@@ -1,47 +1,9 @@
-import { AppHeader, Button } from './components/ui'
-import { ScreenLayout } from './components/layout/ScreenLayout'
-import { navigate, paths, usePathname } from './navigation'
-import { GarmentDetailPage } from './pages/GarmentDetailPage'
-import { ResidentDetailPage } from './pages/ResidentDetailPage'
-import { ResidentsPage } from './pages/ResidentsPage'
-import './pages/screens.css'
-
-function routeId(pathname: string, prefix: string): string | null {
-  const match = pathname.match(new RegExp(`^/${prefix}/([^/]+)/?$`))
-  if (!match) return null
-
-  try {
-    return decodeURIComponent(match[1])
-  } catch {
-    return null
-  }
-}
-
-function NotFoundPage() {
-  return (
-    <ScreenLayout header={<AppHeader title="ページが見つかりません" />}>
-      <p>指定されたページが見つかりません。</p>
-      <Button variant="secondary" onClick={() => navigate(paths.residents)}>
-        入居者一覧へ戻る
-      </Button>
-    </ScreenLayout>
-  )
-}
-
 function App() {
-  const pathname = usePathname()
-
-  if (pathname === '/' || pathname === paths.residents || pathname === `${paths.residents}/`) {
-    return <ResidentsPage />
-  }
-
-  const residentId = routeId(pathname, 'residents')
-  if (residentId) return <ResidentDetailPage key={residentId} residentId={residentId} />
-
-  const garmentId = routeId(pathname, 'garments')
-  if (garmentId) return <GarmentDetailPage key={garmentId} garmentId={garmentId} />
-
-  return <NotFoundPage />
+  return (
+    <main>
+      <h1>CDMS</h1>
+    </main>
+  )
 }
 
 export default App
