@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { ScreenLayout } from '../components/layout/ScreenLayout'
 import { AppHeader, Button, ResidentListItem, ResourceFeedback, TextField } from '../components/ui'
-import { GarmentIdSearchDialog, ResidentCreateDialog } from '../components/ui/WorkflowDialogs'
+import { ResidentCreateDialog } from '../components/ui/WorkflowDialogs'
 import { residentRepository } from '../data'
 import { useApiResource } from '../hooks/useApiResource'
 import { navigate, paths } from '../navigation'
@@ -10,7 +10,6 @@ import { resourceError } from './resource-error'
 export function ResidentsPage() {
   const [query, setQuery] = useState('')
   const [addOpen, setAddOpen] = useState(false)
-  const [searchOpen, setSearchOpen] = useState(false)
   const { state, retry } = useApiResource('residents', residentRepository.list)
   const failure = state.status === 'error'
     ? resourceError(state.error, '入居者一覧が見つかりません。')
@@ -23,7 +22,7 @@ export function ResidentsPage() {
 
   return (
     <ScreenLayout
-      header={<AppHeader title="入居者一覧" />}
+      header={<AppHeader title="入居者一覧" onBack={() => navigate(paths.scan)} />}
       toolbar={
         <div className="residents-toolbar">
           <TextField
@@ -34,7 +33,6 @@ export function ResidentsPage() {
             onChange={(event) => setQuery(event.target.value)}
           />
           <Button onClick={() => setAddOpen(true)}>＋ 入居者を追加</Button>
-          <Button variant="secondary" onClick={() => setSearchOpen(true)}>衣類IDを手入力して検索</Button>
         </div>
       }
     >
@@ -69,7 +67,6 @@ export function ResidentsPage() {
         onClose={() => setAddOpen(false)}
         onCreated={() => { setAddOpen(false); retry() }}
       />
-      <GarmentIdSearchDialog open={searchOpen} onClose={() => setSearchOpen(false)} />
     </ScreenLayout>
   )
 }
