@@ -43,8 +43,8 @@ export function ResidentCreateDialog({ open, onClose, onCreated }: ResidentCreat
   return (
     <Dialog open={open} title="入居者を追加" description="入居者の基本情報を登録します" onClose={onClose}>
       <form className="workflow-form" onSubmit={submit}>
-        <TextField label="氏名" autoComplete="name" required maxLength={100} value={name} onChange={(e) => setName(e.target.value)} error={fieldErrors.name} />
-        <TextField label="備考（任意）" maxLength={500} value={note} onChange={(e) => setNote(e.target.value)} error={fieldErrors.note} />
+        <TextField label="氏名" placeholder="名前を入力" autoComplete="name" required maxLength={100} value={name} onChange={(e) => setName(e.target.value)} error={fieldErrors.name} />
+        <TextField label="備考（任意）" placeholder="必要な場合のみ入力" maxLength={500} value={note} onChange={(e) => setNote(e.target.value)} error={fieldErrors.note} />
         {error && <p className="workflow-error" role="alert">{error}</p>}
         <Button type="submit" disabled={sending}>{sending ? '登録中…' : '登録する'}</Button>
       </form>
@@ -85,7 +85,7 @@ export function GarmentIdSearchDialog({ open, onClose }: GarmentIdSearchDialogPr
   return (
     <Dialog open={open} title="衣類IDで検索" description="QRが読み取れない場合に利用します" onClose={onClose}>
       <form className="workflow-form" onSubmit={submit}>
-        <TextField label="衣類ID" placeholder="G001" autoCapitalize="characters" maxLength={4} value={id} onChange={(e) => setId(e.target.value)} error={error || undefined} />
+        <TextField label="衣類ID" placeholder="例：G001" autoCapitalize="characters" maxLength={4} value={id} onChange={(e) => setId(e.target.value)} error={error || undefined} />
         <Button type="submit" disabled={sending}>{sending ? '検索中…' : '検索する'}</Button>
       </form>
     </Dialog>

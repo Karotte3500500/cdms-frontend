@@ -95,17 +95,17 @@ export function GarmentFormPage({ residentId, garmentId }: GarmentFormPageProps)
   return (
     <ScreenLayout
       header={<AppHeader title={editing ? '衣類情報を編集' : '衣類を登録'} onBack={() => navigate(editing && garmentId ? paths.garment(garmentId) : paths.resident(residentId ?? ''))} />}
-      footer={<Button type="submit" form="garment-form" size="large" disabled={sending}>{sending ? '保存中…' : editing ? '変更を保存' : '登録してQRを表示'}</Button>}
+      footer={<Button type="submit" form="garment-form" size="large" disabled={sending}>{sending ? '保存中…' : editing ? '変更を保存' : '登録してQRを発行'}</Button>}
     >
       <form id="garment-form" className="workflow-form workflow-form--page" onSubmit={submit}>
         <div className="garment-owner"><span>所有者</span><strong>{owner.name}</strong></div>
         <PhotoInput existingPhotoUrl={garment?.photoUrl} onChange={(file) => change('photo', file)} error={showFieldError('photo')} />
-        <TextField label="衣類名" required maxLength={100} value={values.name} onChange={(event) => change('name', event.target.value)} error={fieldErrors.name} />
+        <TextField label="衣類名" placeholder="衣類の名称を入力" required maxLength={100} value={values.name} onChange={(event) => change('name', event.target.value)} error={fieldErrors.name} />
         <SelectField label="種類" required value={values.category} onChange={(event) => change('category', event.target.value)} error={fieldErrors.category}>
           <option value="" disabled>選択してください</option>
           {categories.map((category) => <option key={category} value={category}>{category}</option>)}
         </SelectField>
-        <TextField label="メモ（任意）" maxLength={500} value={values.note} onChange={(event) => change('note', event.target.value)} error={fieldErrors.note} />
+        <TextField label="メモ（任意）" placeholder="必要な場合のみ入力" maxLength={500} value={values.note} onChange={(event) => change('note', event.target.value)} error={fieldErrors.note} />
         {!editing && <SelectField label="初期状態" value={values.status} onChange={(event) => change('status', event.target.value as GarmentStatus)} error={fieldErrors.status}>
           {statuses.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
         </SelectField>}
