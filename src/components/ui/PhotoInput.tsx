@@ -30,9 +30,9 @@ export function PhotoInput({ existingPhotoUrl, error, onChange }: PhotoInputProp
 
   return (
     <div className="ui-photo-input">
-      <label className="ui-field__label" htmlFor={id}>衣類写真（任意）</label>
+      <label className="ui-field__label" htmlFor={id}>衣類の写真</label>
       <label className="ui-photo-input__drop" htmlFor={id}>
-        {previewUrl ? <img src={previewUrl} alt="選択した衣類写真" /> : <span>写真を選択</span>}
+        {previewUrl ? <img src={previewUrl} alt="選択した衣類写真" /> : <span>＋ 写真を撮影・選択</span>}
         <input
           id={id}
           type="file"
